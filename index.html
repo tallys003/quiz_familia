@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizApp</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0D0D0D;
+    min-height: 100vh;
+  }
+
+  h1, h2, .font-display { font-family: 'Syne', sans-serif; }
+
+  /* Nav */
+  nav {
+    background: #000000;
+    padding: 0 1.5rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-btn {
+    font-size: 0.82rem;
+    color: #4D7A4D;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-btn:hover {
+    color: #5CDB5C;
+    background: rgba(92,219,92,0.08);
+  }
+
+  /* Layout */
+  #app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+  }
+
+  /* Cards */
+  .card {
+    background: #111111;
+    border-radius: 20px;
+    border: 1.5px solid #1F2E1F;
+    padding: 2rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+
+  /* Form cards (list) */
+  .form-card {
+    background: #111111;
+    border: 1.5px solid #1F2E1F;
+    border-radius: 16px;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.18s;
+    width: 100%;
+    text-align: left;
+  }
+
+  .form-card:hover {
+    border-color: #3DBE3D;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(61,190,61,0.12);
+  }
+
+  .form-card-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #3DBE3D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s;
+  }
+
+  .form-card:hover .form-card-arrow {
+    transform: rotate(45deg);
+  }
+
+  /* Option buttons */
+  .option-btn {
+    background: #111111;
+    border: 1.5px solid #1F2E1F;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .option-btn:hover {
+    border-color: #3DBE3D;
+    background: #0E1A0E;
+    transform: translateX(4px);
+  }
+
+  .option-key {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #1A2E1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #3DBE3D;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover .option-key {
+    background: #3DBE3D;
+    color: #000;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    background: #1A2E1A;
+    height: 6px;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: #3DBE3D;
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Input */
+  .quiz-input {
+    width: 100%;
+    border: 1.5px solid #1F2E1F;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #E8FFE8;
+    background: #0D0D0D;
+    outline: none;
+    transition: border 0.15s;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-input:focus { border-color: #3DBE3D; background: #0E1A0E; }
+  .quiz-input::placeholder { color: #2E4A2E; }
+
+  /* CTA Button */
+  .btn-primary {
+    background: #3DBE3D;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: all 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #5CDB5C;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid #1F2E1F;
+    border-radius: 12px;
+    padding: 0.65rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: #4D7A4D;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost:hover { border-color: #3DBE3D; color: #3DBE3D; }
+
+  /* Result score */
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #3DBE3D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 1.5rem auto;
+    background: #0E1A0E;
+  }
+
+  /* Ranking */
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #111111;
+    border: 1.5px solid #1F2E1F;
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .rank-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #2E4A2E;
+    min-width: 28px;
+  }
+
+  .rank-num.top { color: #3DBE3D; }
+
+  .rank-score {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #3DBE3D;
+    margin-left: auto;
+    background: #0E1A0E;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+
+  /* Page title */
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #E8FFE8;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tag */
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: #1A2E1A;
+    color: #4D7A4D;
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  /* Fade in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  #app > * { animation: fadeUp 0.3s ease both; }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #2E4A2E;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Quiz<span style="color:#3DBE3D">App</span></span>
+  <div style="display:flex;gap:4px;">
+    <button onclick="showHome()" class="nav-btn">Formulários</button>
+    <button onclick="showRankingSelect()" class="nav-btn">Ranking</button>
+  </div>
+</nav>
+
+<div id="app"></div>
+
+<script>
+const API = "http://localhost:3000"
+
+let state = {
+  formularios: [],
+  currentForm: null,
+  answers: {},
+  currentQ: 0,
+  nome: ""
+}
+
+function app(){ return document.getElementById("app") }
+
+async function apiFetch(path, options = {}){
+  const res = await fetch(API + path, {
+    headers: { "Content-Type": "application/json" },
+    ...options
+  })
+  return res.json()
+}
+
+async function showHome(){
+  const forms = await apiFetch("/formularios")
+  if(!forms.length){
+    app().innerHTML = `<div class="empty">Nenhum formulário encontrado</div>`
+    return
+  }
+  app().innerHTML = `
+    <p class="page-title">Formulários</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${forms.map(f=>`
+        <button onclick="startForm(${f.id})" class="form-card">
+          <div>
+            <p style="font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;color:#E8FFE8;margin:0 0 2px;">${f.titulo}</p>
+            <span class="tag">${f.questoes ? f.questoes.length + ' questões' : 'Abrir quiz'}</span>
+          </div>
+          <div class="form-card-arrow">
+            <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+              <path d="M3 7h8M7 3l4 4-4 4" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+      `).join("")}
+    </div>
+  `
+}
+
+async function startForm(id){
+  const form = await apiFetch("/formularios/" + id)
+  state.currentForm = form
+  state.answers = {}
+  state.currentQ = 0
+
+  app().innerHTML = `
+    <div class="card">
+      <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:#E8FFE8;margin:0 0 6px;letter-spacing:-0.02em;">${form.titulo}</p>
+      <p style="font-size:0.88rem;color:#4D7A4D;margin:0 0 1.5rem;">${form.questoes?.length || '?'} questões • Insira seu nome para começar</p>
+      <label style="font-size:0.82rem;font-weight:500;color:#4D7A4D;display:block;margin-bottom:6px;">Seu nome</label>
+      <input id="nome" class="quiz-input" placeholder="Ex: João Silva" />
+      <button onclick="beginQuiz()" class="btn-primary" style="width:100%;margin-top:4px;">
+        Começar quiz →
+      </button>
+    </div>
+  `
+}
+
+function beginQuiz(){
+  const nome = document.getElementById("nome").value.trim()
+  if(!nome){ alert("Digite seu nome"); return }
+  state.nome = nome
+  renderQuestion()
+}
+
+function renderQuestion(){
+  const q = state.currentForm.questoes[state.currentQ]
+  const total = state.currentForm.questoes.length
+  const pct = Math.round((state.currentQ / total) * 100)
+
+  const options = [
+    { key:"A", val:q.alternativa_a },
+    { key:"B", val:q.alternativa_b },
+    { key:"C", val:q.alternativa_c },
+    { key:"D", val:q.alternativa_d }
+  ]
+
+  app().innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:0.82rem;color:#4D7A4D;">${state.nome}</span>
+        <span style="font-size:0.82rem;color:#4D7A4D;font-weight:500;">${state.currentQ+1} <span style="color:#2E4A2E;">/ ${total}</span></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%;"></div>
+      </div>
+      <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:#E8FFE8;margin:0 0 1.5rem;line-height:1.45;letter-spacing:-0.01em;">${q.pergunta}</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${options.map(o=>`
+          <button onclick="selectAnswer(${q.id},'${o.key}')" class="option-btn">
+            <span class="option-key">${o.key}</span>
+            <span style="color:#B8E8B8;">${o.val}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `
+}
+
+function selectAnswer(id, letra){
+  state.answers[id] = letra
+  nextQuestion()
+}
+
+function nextQuestion(){
+  state.currentQ++
+  if(state.currentQ >= state.currentForm.questoes.length){
+    submitQuiz()
+  } else {
+    renderQuestion()
+  }
+}
+
+async function submitQuiz(){
+  const respostas = Object.entries(state.answers).map(([questao_id, resposta])=>({
+    questao_id: parseInt(questao_id),
+    resposta
+  }))
+  const result = await apiFetch("/responder", {
+    method: "POST",
+    body: JSON.stringify({
+      formulario_id: state.currentForm.id,
+      nome_usuario: state.nome,
+      respostas
+    })
+  })
+  showResult(result.nota)
+}
+
+function showResult(nota){
+  const total = state.currentForm.questoes.reduce((s,q)=>s+q.peso, 0)
+  const pct = Math.round((nota/total)*100)
+
+  app().innerHTML = `
+    <div class="card" style="text-align:center;">
+      <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#E8FFE8;margin:0 0 4px;">Resultado</p>
+      <p style="font-size:0.88rem;color:#4D7A4D;margin:0;">Parabéns, ${state.nome}!</p>
+      <div class="score-ring">
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:#3DBE3D;line-height:1;">${nota}</span>
+        <span style="font-size:0.75rem;color:#2E4A2E;margin-top:2px;">de ${total}</span>
+      </div>
+      <div style="background:#0E1A0E;border-radius:10px;padding:8px 16px;display:inline-block;margin-bottom:1.5rem;">
+        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:#3DBE3D;">${pct}% de acerto</span>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button onclick="showRanking(${state.currentForm.id})" class="btn-primary">Ver Ranking</button>
+        <button onclick="showHome()" class="btn-ghost">Início</button>
+      </div>
+    </div>
+  `
+}
+
+async function showRankingSelect(){
+  const forms = await apiFetch("/formularios")
+  app().innerHTML = `
+    <p class="page-title">Ranking</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${forms.map(f=>`
+        <button onclick="showRanking(${f.id})" class="form-card">
+          <div>
+            <p style="font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;color:#E8FFE8;margin:0;">${f.titulo}</p>
+          </div>
+          <div class="form-card-arrow">
+            <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+              <path d="M3 7h8M7 3l4 4-4 4" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+      `).join("")}
+    </div>
+  `
+}
+
+async function showRanking(id){
+  const ranking = await apiFetch("/ranking/" + id)
+  const titulo = state.currentForm?.id === id ? state.currentForm.titulo : "Ranking"
+
+  app().innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+      <p class="page-title" style="margin:0;">${titulo}</p>
+      <button onclick="showHome()" class="btn-ghost" style="padding:6px 14px;font-size:0.82rem;">← Voltar</button>
+    </div>
+    ${ranking.length === 0 ? `<div class="empty">Nenhuma resposta ainda</div>` : ranking.map((r,i)=>`
+      <div class="rank-item">
+        <span class="rank-num ${i<3?'top':''}">${i+1}</span>
+        <span style="color:#B8E8B8;font-size:0.95rem;flex:1;">${r.nome_usuario}</span>
+        <span class="rank-score">${r.nota}</span>
+      </div>
+    `).join("")}
+  `
+}
+
+showHome()
+</script>
+</body>
+</html>

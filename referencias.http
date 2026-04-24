@@ -1,0 +1,77 @@
+### Criar formulário
+POST http://localhost:3000/formularios
+Content-Type: application/json
+
+{
+  "titulo": "Quiz Família"
+}
+
+###
+
+### Listar formulários
+GET http://localhost:3000/formularios
+
+###
+
+### Criar questão 1
+POST http://localhost:3000/questoes
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "pergunta": "Quem é o mais velho da família?",
+  "alternativa_a": "Pai",
+  "alternativa_b": "Filho",
+  "alternativa_c": "Primo",
+  "alternativa_d": "Tio",
+  "resposta_correta": "A",
+  "peso": 10
+}
+
+###
+
+### Criar questão 2
+POST http://localhost:3000/questoes
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "pergunta": "Quantos dias tem uma semana?",
+  "alternativa_a": "5",
+  "alternativa_b": "6",
+  "alternativa_c": "7",
+  "alternativa_d": "8",
+  "resposta_correta": "C",
+  "peso": 10
+}
+
+###
+
+### Buscar formulário com questões
+GET http://localhost:3000/formularios/1
+
+###
+
+### Responder formulário
+POST http://localhost:3000/responder
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "nome_usuario": "Joao",
+  "respostas": [
+    {
+      "questao_id": 1,
+      "resposta": "A"
+    },
+    {
+      "questao_id": 2,
+      "resposta": "C"
+    }
+  ]
+}
+
+###
+
+### Ver ranking
+GET http://localhost:3000/ranking/1
